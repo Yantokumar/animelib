@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <link rel="icon" type="image/png" href="Gambar/icon.png" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>AnimeLib - Home</title>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">AnimeLib</div>
+      <div>
+        <a href="index.html">Home</a>
+        <a href="genre.html">Genre</a>
+        <a href="favorit.html">Favorit</a>
+        <a href="tentang.html">Tentang</a>
+        <a href="login.html">Login</a>
+      </div>
+    </nav>
+    <div class="container">
+      <p>Selamat datang di AnimeLib!</p>
+      <p></p>
+      <h1>Anime List</h1>
+      <div class="anime-grid" id="home-grid"></div>
+    </div>
+    <footer>
+      &copy; CopyRight Bahrudin Yusup Caruban.<br />251011700092 <br />
+      01SIFP002
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+      document.getElementById("home-grid").innerHTML = animeData
+        .map(
+          (a) => `
+            <div class="anime-card">
+                <img src="${a.img}">
+                <div class="anime-info">
+                    <h4>${a.title}</h4>
+                    <p>${a.genre}</p>
+                    <button class="btn btn-fav" onclick="addToFav(${a.id})">❤ Favorit</button>
+                </div>
+            </div>
+        `
+        )
+        .join("");
+    </script>
+  </body>
+</html>

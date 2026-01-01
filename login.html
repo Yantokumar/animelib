@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <link rel="icon" type="image/png" href="Gambar/icon.png" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - AnimeLib</title>
+    <style>
+      :root {
+        --primary-blue: #0d47a1;
+        --light-blue: #e3f2fd;
+        --text-color: #333;
+        --white: #ffffff;
+        --bg-gray: #f8f9fa;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        background-color: var(--bg-gray);
+        color: var(--text-color);
+      }
+
+      nav {
+        background-color: var(--primary-blue);
+        padding: 1rem 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      .logo {
+        color: white;
+        font-weight: bold;
+        font-size: 1.5rem;
+        letter-spacing: 1px;
+      }
+
+      nav div a {
+        color: white;
+        text-decoration: none;
+        margin-left: 20px;
+        font-weight: 500;
+        transition: 0.3s;
+      }
+
+      nav div a:hover {
+        color: var(--light-blue);
+      }
+
+      .container {
+        padding: 20px 5%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 80vh;
+      }
+
+      .form-card {
+        background: var(--white);
+        padding: 40px;
+        width: 100%;
+        max-width: 400px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .form-card h2 {
+        text-align: center;
+        color: var(--primary-blue);
+        margin-top: 0;
+      }
+
+      .form-card p {
+        text-align: center;
+        font-size: 0.9rem;
+        color: #666;
+        margin-bottom: 25px;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        box-sizing: border-box;
+        transition: 0.3s;
+      }
+
+      .form-group input:focus {
+        border-color: var(--primary-blue);
+        outline: none;
+        box-shadow: 0 0 5px rgba(13, 71, 161, 0.2);
+      }
+
+      .btn-login {
+        width: 100%;
+        background-color: var(--primary-blue);
+        color: white;
+        border: none;
+        padding: 14px;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .btn-login:hover {
+        background-color: #0b3d8d;
+        box-shadow: 0 4px 10px rgba(13, 71, 161, 0.3);
+      }
+
+      .footer-text {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 0.85rem;
+      }
+
+      .footer-text a {
+        color: var(--primary-blue);
+        text-decoration: none;
+        font-weight: bold;
+      }
+      footer {
+        text-align: center;
+        padding: 40px 0;
+        color: #888;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">AnimeLib</div>
+      <div>
+        <a href="index.html">Home</a>
+        <a href="genre.html">Genre</a>
+        <a href="favorit.html">Favorit</a>
+        <a href="tentang.html">Tentang</a>
+        <a href="login.html">Login</a>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="form-card">
+        <h2>Login Ke AnimeLib</h2>
+        <p>Masukkan akun Anda untuk akses penuh.</p>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label>Email atau Username</label>
+            <input
+              type="text"
+              id="username"
+              placeholder="Contoh: user@mail.com"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Password</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="••••••••"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn-login">Masuk Sekarang</button>
+        </form>
+
+        <div class="footer-text">
+          Belum punya akun? <a href="#">Daftar Baru</a>
+        </div>
+      </div>
+    </div>
+    <footer>
+      &copy; CopyRight Bahrudin Yusup Caruban.<br />251011700092 <br />
+      01SIFP002
+    </footer>
+
+    <script>
+      // Simulasi Interaksi Login
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const user = document.getElementById("username").value;
+          alert("Selamat datang kembali, " + user + "!");
+          window.location.href = "index.html";
+        });
+    </script>
+  </body>
+</html>

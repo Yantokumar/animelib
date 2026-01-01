@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Genre Anime - AnimeLib</title>
+    <style>
+      :root {
+        --primary-blue: #0d47a1;
+        --light-blue: #e3f2fd;
+        --text-color: #333;
+        --white: #ffffff;
+        --bg-gray: #f8f9fa;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, sans-serif;
+        margin: 0;
+        background-color: var(--bg-gray);
+      }
+
+      nav {
+        background-color: var(--primary-blue);
+        padding: 1rem 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .logo {
+        color: white;
+        font-weight: bold;
+        font-size: 1.5rem;
+      }
+      nav div a {
+        color: white;
+        text-decoration: none;
+        margin-left: 20px;
+        font-weight: 500;
+      }
+
+      .container {
+        padding: 20px 5%;
+      }
+
+      .genre-row {
+        margin-bottom: 40px;
+      }
+      .genre-title {
+        font-size: 1.5rem;
+        color: var(--primary-blue);
+        margin-bottom: 15px;
+        border-left: 5px solid var(--primary-blue);
+        padding-left: 15px;
+      }
+
+      .horizontal-scroll {
+        display: flex;
+        gap: 20px;
+        overflow-x: auto;
+        padding: 10px 5px;
+        scroll-behavior: smooth;
+      }
+
+      .anime-card-sm {
+        flex: 0 0 160px;
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        transition: 0.3s;
+      }
+      .anime-card-sm:hover {
+        transform: scale(1.05);
+      }
+      .anime-card-sm img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        cursor: pointer;
+      }
+
+      .anime-info-sm {
+        padding: 8px;
+        text-align: center;
+      }
+      .anime-info-sm h4 {
+        margin: 5px 0;
+        font-size: 0.8rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .btn-fav-sm {
+        background: var(--light-blue);
+        border: none;
+        color: var(--primary-blue);
+        font-size: 0.7rem;
+        padding: 5px;
+        width: 100%;
+        cursor: pointer;
+        border-radius: 4px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">AnimeLib</div>
+      <div>
+        <a href="index.html">Home</a>
+        <a href="genre.html">Genre</a>
+        <a href="favorit.html">Favorit</a>
+        <a href="tentang.html">Tentang</a>
+        <a href="login.html">Login</a>
+      </div>
+    </nav>
+
+    <div class="container" id="genre-container">
+      <h1>Eksplorasi Genre</h1>
+    </div>
+    <footer>
+      &copy; CopyRight Bahrudin Yusup Caruban.<br />251011700092 <br />
+      01SIFP002
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+      function renderAllGenres() {
+        const container = document.getElementById("genre-container");
+
+        // 1. Ambil semua genre yang ada di animeData tanpa duplikat
+        const allGenres = [...new Set(animeData.map((anime) => anime.genre))];
+
+        // 2. Loop untuk setiap genre
+        allGenres.forEach((genreName) => {
+          // Buat elemen baris genre
+          const genreRow = document.createElement("div");
+          genreRow.className = "genre-row";
+
+          // Filter anime berdasarkan genre ini
+          const filteredAnime = animeData.filter((a) => a.genre === genreName);
+
+          // Isi konten baris (Judul & Scroll Container)
+          genreRow.innerHTML = `
+                    <h2 class="genre-title">${genreName}</h2>
+                    <div class="horizontal-scroll">
+                        ${filteredAnime
+                          .map(
+                            (anime) => `
+                            <div class="anime-card-sm">
+                                <a href="detail.html?id=${anime.id}">
+                                    <img src="${anime.img}" alt="${anime.title}">
+                                </a>
+                                <div class="anime-info-sm">
+                                    <h4>${anime.title}</h4>
+                                    <button class="btn-fav-sm" onclick="addToFav(${anime.id})">+ Favorit</button>
+                                </div>
+                            </div>
+                        `
+                          )
+                          .join("")}
+                    </div>
+                `;
+
+          container.appendChild(genreRow);
+        });
+      }
+
+      // Jalankan fungsi
+      window.onload = renderAllGenres;
+    </script>
+  </body>
+</html>

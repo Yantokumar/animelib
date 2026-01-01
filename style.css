@@ -1,0 +1,119 @@
+:root {
+  --primary-blue: #0d47a1;
+  --light-blue: #e3f2fd;
+  --text-color: #333;
+  --white: #ffffff;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  margin: 0;
+  background-color: #f8f9fa;
+  color: var(--text-color);
+}
+
+/* Navigasi */
+nav {
+  background-color: var(--primary-blue);
+  padding: 1rem 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+nav .logo {
+  color: white;
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+nav div a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 500;
+}
+nav div a:hover {
+  color: var(--light-blue);
+}
+
+/* Layout Grid */
+.container {
+  padding: 20px 5%;
+}
+.anime-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+/* Card Anime */
+.anime-card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  transition: 0.3s;
+}
+.anime-card:hover {
+  transform: translateY(-5px);
+}
+.anime-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+.anime-info {
+  padding: 12px;
+}
+.anime-info h4 {
+  margin: 0 0 5px 0;
+  font-size: 0.9rem;
+}
+
+/* Button */
+.btn {
+  width: 100%;
+  padding: 8px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.btn-fav {
+  background-color: var(--light-blue);
+  color: var(--primary-blue);
+}
+.btn-del {
+  background-color: #ffebee;
+  color: #c62828;
+}
+
+/* Form */
+.form-card {
+  background: white;
+  padding: 25px;
+  max-width: 450px;
+  margin: 20px auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+input,
+textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+footer {
+  text-align: center;
+  padding: 40px 0;
+  color: #888;
+  font-size: 0.9rem;
+}
+p {
+  margin: 0 0 10px 0;
+}
